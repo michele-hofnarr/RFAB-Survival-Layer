@@ -23,7 +23,7 @@ namespace RSL
         // RFAB's own food classification.
         constexpr std::string_view RFAB = "RFAB.esp"sv;
         constexpr RE::FormID       KW_RAW_FOOD = 0xCD63E;
-        constexpr RE::FormID       KW_STRONG_STOMACH = 0x4CF31E;
+        constexpr RE::FormID       MGEF_WEAK_STOMACH = 0x04A316;
 
         RE::TESDataHandler* g_handler = nullptr;
 
@@ -306,8 +306,8 @@ namespace RSL
         kwUndead = LookupIn<RE::BGSKeyword>(SKYRIM, KW_UNDEAD, "undead keyword");
         kwBedRoll = LookupIn<RE::BGSKeyword>(SKYRIM, KW_BEDROLL, "bedroll keyword");
         kwRawFood = LookupIn<RE::BGSKeyword>(RFAB, KW_RAW_FOOD, "raw food keyword");
-        kwStrongStomach =
-            LookupIn<RE::BGSKeyword>(RFAB, KW_STRONG_STOMACH, "strong stomach keyword");
+        mgefWeakStomach =
+            LookupIn<RE::EffectSetting>(RFAB, MGEF_WEAK_STOMACH, "weak stomach effect");
         kwSpecialFood = LookupIn<RE::BGSKeyword>(RFAB, 0x0CD63D, "special food keyword");
 
         mgefTeleport = LookupIn<RE::EffectSetting>(RFAB, 0x06B0F8, "teleport effect");

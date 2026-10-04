@@ -93,7 +93,7 @@ Skyrim.esm|MagicDamageShock|KYWD|shock hit -> lesion P
 Skyrim.esm|#0DC20D|EFSH|FrostIceFormFXShader (ice crust)
 RFAB.esp|#0CD63E|KYWD|KwRawFood, by id (Forms.cpp)
 RFAB.esp|RFAB_RawFood|KYWD|the same keyword by name (Needs::Assess)
-RFAB.esp|#4CF31E|KYWD|KwStrongStomach, by id (Forms.cpp)
+RFAB.esp|#04A316|MGEF|RFAB_Food_DamageAttributes - who cannot stomach a food (Needs::Assess)
 RFAB.esp|#0CD63D|KYWD|RFAB_SpecialFood - the half of the hunger bar that keeps
 RFAB.esp|#06B0F8|MGEF|RFAB_Effect_Alteration3_Teleport - spell AND scroll
 RFAB.esp|#1AC746|MGEF|RFAB_Effect_Alteration3_MarkRecall - spell AND scroll

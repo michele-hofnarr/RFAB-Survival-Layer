@@ -142,9 +142,13 @@ namespace RSL
         static inline std::vector<RE::BGSSoundDescriptorForm*> coughKhajiit{};
         static inline RE::BGSKeyword* kwTroll{ nullptr };
 
-        // Raw food, and who can stomach it.
+        // Raw food.
         static inline RE::BGSKeyword* kwRawFood{ nullptr };
-        static inline RE::BGSKeyword* kwStrongStomach{ nullptr };
+
+        // RFAB_Food_DamageAttributes: RFAB's own penalty for
+        // a food the eater cannot stomach. Whether its conditions hold for the
+        // player is what decides who that is - see Needs::Assess.
+        static inline RE::EffectSetting* mgefWeakStomach{ nullptr };
 
         // A prepared dish. It decides both what a meal is worth and which half
         // of the hunger bar it fills.

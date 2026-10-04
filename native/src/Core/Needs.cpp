@@ -792,6 +792,47 @@ namespace RSL
             Sleep(), _state.sleep, _state.sleepTemp, pending);
     }
 
+    namespace
+    {
+        // Can the player stomach this? RFAB'S OWN ANSWER, read off the food.
+        //
+        // RFAB puts RFAB_Food_DamageAttributes on every food it means to
+        // punish, behind its own conditions: not undead, and not holding
+        // RFAB_Perk_Survival_StrongStomach. The food hurts this player
+        // when it carries that effect and those conditions hold.
+        //
+        // It used to be the RFAB_RawFood keyword, minus a strong-stomach RACE
+        // keyword, minus undead. RFAB 02.10.2026 took the keyword away and
+        // made the stomach a perk, so the test answered "weak" for everyone
+        // living - and it never matched RFAB's list anyway: four foods carry
+        // the penalty without the raw keyword (RFAB_Food_MeatTurtle,
+        // RFAB_Food_MeatSkeeverQueen and the two
+        // RFAB_Food_Special_StrongStomach_* dishes). Asking
+        // the effect copies no rule of RFAB's; whatever they gate it on next,
+        // the engine evaluates.
+        //
+        // Both condition lists are asked - the effect's and the item entry's -
+        // and an empty one is no condition at all, said here rather than left
+        // to the engine call.
+        [[nodiscard]] bool HurtsStomach(RE::AlchemyItem* a_item, RE::PlayerCharacter* a_player)
+        {
+            auto* weak = Forms::mgefWeakStomach;
+            if (!a_item || !a_player || !weak) {
+                return false;
+            }
+            const auto holds = [&](const RE::TESCondition& a_cond) {
+                return !a_cond.head || a_cond.IsTrue(a_player, a_player);
+            };
+            for (auto* effect : a_item->effects) {
+                if (effect && effect->baseEffect == weak && holds(effect->conditions) &&
+                    holds(weak->conditions)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
     Needs::Meal Needs::Assess(RE::AlchemyItem* a_item)
     {
         Meal meal;
@@ -829,16 +870,11 @@ namespace RSL
         // meal.
         meal.special = Forms::kwSpecialFood && a_item->HasKeyword(Forms::kwSpecialFood);
 
-        // Raw food on a weak stomach comes straight back up. A strong-stomach
-        // race or being undead is what makes it food instead.
-        auto* player = RE::PlayerCharacter::GetSingleton();
-        // ...but it is still worth what it is worth, and the value is worked
-        // out for it too. The preview shows that and says nothing about the
-        // stomach; the eating path checks this flag first and empties the bar.
-        meal.rawWeak =
-            Forms::kwRawFood && a_item->HasKeyword(Forms::kwRawFood) && player &&
-            !(Forms::kwStrongStomach && player->HasKeyword(Forms::kwStrongStomach)) &&
-            !(Forms::kwUndead && player->HasKeyword(Forms::kwUndead));
+        // A food the player cannot stomach comes straight back up - but it is
+        // still worth what it is worth, and the value is worked out for it
+        // too. The preview shows that and says nothing about the stomach; the
+        // eating path checks this flag first and empties the bar.
+        meal.rawWeak = HurtsStomach(a_item, RE::PlayerCharacter::GetSingleton());
 
         // A prepared dish counts double. Keywords are referenced by name rather
         // than by form id: RFAB updates regularly, and a keyword it already
