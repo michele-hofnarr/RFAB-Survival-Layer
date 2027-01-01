@@ -163,16 +163,9 @@ namespace RSL
             return false;
         }
 
-        using Flag = RE::ActiveEffect::Flag;
         for (auto* active : *effects) {
             const auto* mgef = active ? active->GetBaseObject() : nullptr;
-            if (!mgef || mgef->IsDetrimental()) {
-                continue;
-            }
-            // Both signs that the engine has it switched off: the effect's own
-            // inactive flag, and the last evaluation of its conditions.
-            if (active->flags.any(Flag::kInactive, Flag::kDispelled) ||
-                active->conditionStatus == RE::ActiveEffect::ConditionStatus::kFalse) {
+            if (!mgef || mgef->IsDetrimental() || !EffectWorking(*active)) {
                 continue;
             }
             for (const auto* effect : _src.base->effects) {

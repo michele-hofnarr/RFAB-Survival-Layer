@@ -26,5 +26,14 @@ namespace RSL
     // a quarter off. Every caller scales by (1 - resist * 0.01), so the unit
     // stays the game's rather than becoming a fraction somewhere and a
     // percentage somewhere else.
+    //
+    // RFAB's immunity to catching diseases counts as 100 here. RFAB grants it
+    // as a marker effect and leaves the actor value alone, so reading only the
+    // value would miss it.
     [[nodiscard]] float DiseaseResist();
+
+    // Is this effect switched on right now? Both signs that the engine has it
+    // off are asked: the effect's own flags, and the last evaluation of its
+    // conditions.
+    [[nodiscard]] bool EffectWorking(const RE::ActiveEffect& a_effect);
 }

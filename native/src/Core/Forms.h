@@ -150,6 +150,10 @@ namespace RSL
         // player is what decides who that is - see Needs::Assess.
         static inline RE::EffectSetting* mgefWeakStomach{ nullptr };
 
+        // RFAB_Effect_Immunity_Disease: a bare marker, not an actor value, so
+        // the resistance itself never shows it. See DiseaseResist.
+        static inline RE::EffectSetting* mgefDiseaseImmunity{ nullptr };
+
         // A prepared dish. It decides both what a meal is worth and which half
         // of the hunger bar it fills.
         static inline RE::BGSKeyword* kwSpecialFood{ nullptr };

@@ -2,6 +2,10 @@
 
 #include "Core/Player.h"
 
+#include "Core/Forms.h"
+
+#include <algorithm>
+
 namespace RSL
 {
     RE::PlayerCharacter* Player()
@@ -28,6 +32,27 @@ namespace RSL
 
     float DiseaseResist()
     {
-        return PlayerAV(RE::ActorValue::kResistDisease);
+        const float resist = PlayerAV(RE::ActorValue::kResistDisease);
+
+        auto* player = Player();
+        auto* target = player ? player->AsMagicTarget() : nullptr;
+        auto* effects = target ? target->GetActiveEffectList() : nullptr;
+        if (!Forms::mgefDiseaseImmunity || !effects) {
+            return resist;
+        }
+        for (const auto* active : *effects) {
+            if (active && active->GetBaseObject() == Forms::mgefDiseaseImmunity &&
+                EffectWorking(*active)) {
+                return std::max(resist, 100.0f);
+            }
+        }
+        return resist;
+    }
+
+    bool EffectWorking(const RE::ActiveEffect& a_effect)
+    {
+        using Flag = RE::ActiveEffect::Flag;
+        return !a_effect.flags.any(Flag::kInactive, Flag::kDispelled) &&
+               a_effect.conditionStatus != RE::ActiveEffect::ConditionStatus::kFalse;
     }
 }

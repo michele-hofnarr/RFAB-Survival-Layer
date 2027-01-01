@@ -308,6 +308,8 @@ namespace RSL
         kwRawFood = LookupIn<RE::BGSKeyword>(RFAB, KW_RAW_FOOD, "raw food keyword");
         mgefWeakStomach =
             LookupIn<RE::EffectSetting>(RFAB, MGEF_WEAK_STOMACH, "weak stomach effect");
+        mgefDiseaseImmunity =
+            LookupIn<RE::EffectSetting>(RFAB, 0xAD5E27, "disease immunity effect");
         kwSpecialFood = LookupIn<RE::BGSKeyword>(RFAB, 0x0CD63D, "special food keyword");
 
         mgefTeleport = LookupIn<RE::EffectSetting>(RFAB, 0x06B0F8, "teleport effect");
