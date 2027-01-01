@@ -1311,7 +1311,6 @@ begin
   CopyVanillaMgef('Skyrim.esm', 'AbResistMagic',              PFX + 'MgefMagicWeak',  True);
   CopyVanillaMgef('Skyrim.esm', 'AbFortifyCarryWeight',       PFX + 'MgefCarry',      True);
   CopyVanillaMgef('Skyrim.esm', 'AbFortifyHealRate',          PFX + 'MgefHealDrain',  True);
-  CopyVanillaMgef('RFAB.esp',   'RFAB_Effect_PeryiteAtaxia_ResistStagger_Hide',    PFX + 'MgefWeakPoise', True);
   // max pools (% of base, magnitude set at runtime by SetStage on effect 0)
   CopyVanillaMgef('Skyrim.esm', 'BladesAbBlessing',           PFX + 'MgefMaxHealth',  True);
   CopyVanillaMgef('Skyrim.esm', 'AlchFortifyMagicka',         PFX + 'MgefMaxMagicka', True);
@@ -1328,7 +1327,6 @@ begin
   // leaves you worse at standing the cold, and that is an actor value rather
   // than an invisible coefficient. See AB_AUDIT.md 5.1.
   CopyVanillaMgef('Skyrim.esm', 'AbResistFrost',              PFX + 'MgefFrostWeak',  True);
-  CopyVanillaMgef('RFAB.esp',   'RFAB_Effect_PeryiteAtaxia_ResistStagger_Hide',   PFX + 'MgefBonusPoise', False);
   CopyVanillaMgef('RFAB.esp',   'RFAB_Effect_PeryiteRockjoint_FortifyArmorRating', PFX + 'MgefBonusArmor', False);
   Say('  penalty library: 21 MGEF');
 end;
@@ -2274,7 +2272,7 @@ begin
   BuildDiseaseTriad(disTpl, 'ElemLesion',
     'MgefWeapSpeed=10,MgefCastSpeed=10,MgefSneak=10',
     'MgefWeapSpeed=15,MgefCastSpeed=15,MgefSneak=20,MgefSpeed=10,MgefStamRegen=30',
-    'MgefWeapSpeed=25,MgefCastSpeed=25,MgefSneak=30,MgefSpeed=15,MgefHealRegen=50,MgefMaxStamina=25,MgefWeakPoise=15');
+    'MgefWeapSpeed=25,MgefCastSpeed=25,MgefSneak=30,MgefSpeed=15,MgefHealRegen=50,MgefMaxStamina=25');
 end;
 
 // --- Package 4: wrappers over RFAB's own diseases ----------------------
@@ -2593,8 +2591,8 @@ begin
     'MgefWeapSpeed=15',
     'MgefWeapSpeed=30,MgefSpeed=10');
   BuildOneRfabWrapper(disTpl, 'RFAB.esp', 'RFAB_Disease_Witbane', 'WB',
-    'MgefCastSpeed=5,MgefWeakPoise=10',
-    'MgefCastSpeed=10,MgefWeapSpeed=5,MgefWeakPoise=20');
+    'MgefCastSpeed=5',
+    'MgefCastSpeed=10,MgefWeapSpeed=5');
   BuildOneRfabWrapper(disTpl, 'RFAB.esp', 'RFAB_Disease_Rattles', 'RA',
     'MgefMaxHealth=15',
     'MgefMaxHealth=30,MgefHealDrain=1');
@@ -2612,6 +2610,10 @@ end;
 // True for MGEF EditorIDs from pre-balance-pass architectures (one MGEF per
 // disease stage; hypothermia regen/hold effects) - all superseded by the shared
 // penalty library + controller logic.
+//
+// And the two stagger-resistance effects. RFAB Final made that value a yes or
+// no: most staggers now ask for it to be exactly 0, so a penalty that pushed it
+// below zero protected the player instead. We leave the value alone.
 function IsStaleMgefEdid(e: string): Boolean;
 begin
   Result :=
@@ -2620,7 +2622,9 @@ begin
     (Pos(PFX + 'MgefGutworm',    e) = 1) or
     (Pos(PFX + 'MgefGreenspore', e) = 1) or
     (Pos(PFX + 'MgefFoodPoison', e) = 1) or
-    (Pos(PFX + 'MgefHypo',       e) = 1);
+    (Pos(PFX + 'MgefHypo',       e) = 1) or
+    (e = PFX + 'MgefWeakPoise') or
+    (e = PFX + 'MgefBonusPoise');
 end;
 
 // Remove those + the reverted _RSL_SpellHypo* paralysis spell, so they stop

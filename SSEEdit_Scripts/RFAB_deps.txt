@@ -35,7 +35,6 @@ Skyrim.esm|MG02FortifyRestoration|MGEF|school cost: restoration
 Skyrim.esm|AbResistFrost|MGEF|frost-resist bonus (wrapper st.2/3)
 RFAB.esp|RFAB_Effect_PeryiteWitbane_DecreaseAttackSpeed|MGEF|attack speed
 RFAB.esp|RFAB_Effect_PeryiteWitbane_WeaknessCastSpeed|MGEF|cast speed
-RFAB.esp|RFAB_Effect_PeryiteAtaxia_ResistStagger_Hide|MGEF|poise / poise bonus
 RFAB.esp|RFAB_Effect_PeryiteRockjoint_FortifyArmorRating|MGEF|armor bonus
 
 # --- RFAB / DLC disease SPELs the wrappers wrap (generator, by EditorID) ---

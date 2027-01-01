@@ -37,7 +37,6 @@ namespace RSL::FormIDs
     inline constexpr RE::FormID MgefMagicWeak = 0x0011D0;
     inline constexpr RE::FormID MgefCarry = 0x0011D1;
     inline constexpr RE::FormID MgefHealDrain = 0x0011D2;
-    inline constexpr RE::FormID MgefWeakPoise = 0x0011D3;
     inline constexpr RE::FormID MgefMaxHealth = 0x0011D4;
     inline constexpr RE::FormID MgefMaxMagicka = 0x0011D5;
     inline constexpr RE::FormID MgefMaxStamina = 0x0011D6;
@@ -48,7 +47,6 @@ namespace RSL::FormIDs
     inline constexpr RE::FormID MgefCostRest = 0x0011DB;
     inline constexpr RE::FormID MgefBonusFrost = 0x0011DC;
     inline constexpr RE::FormID MgefFrostWeak = 0x0011DD;
-    inline constexpr RE::FormID MgefBonusPoise = 0x0011DE;
     inline constexpr RE::FormID MgefBonusArmor = 0x0011DF;
     inline constexpr RE::FormID MgefBonusHealRegen = 0x000888;
     inline constexpr RE::FormID MgefBonusMagRegen = 0x000889;

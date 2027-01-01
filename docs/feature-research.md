@@ -71,7 +71,7 @@ now gates **both** the snow floor and the altitude ramp.
 A 4th survival system: `ElemLesion` (id `"EL"`), a 3-stage Disease-type SPEL
 (Тканевый стресс → Термо-неврологический шок → Обширный некроз). Penalties
 from the shared library hit every build at once (WeapSpeed/CastSpeed/Sneak/
-Speed/StamRegen/HealRegen/MaxStamina/WeakPoise).
+Speed/StamRegen/HealRegen/MaxStamina).
 
 ### The bespoke P model (`_RSL_Controller.AdvanceElemLesion`)
 
